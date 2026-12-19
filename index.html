@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Internal technical showcase for Jared L. Strickland featuring C++ software architecture, simulation engineering coursework, and Tactical Fleet Command.">
+    <title>Jared L. Strickland | Technical Showcase</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container nav-wrapper">
+            <a class="site-title" href="#home">Jared L. Strickland</a>
+            <nav aria-label="Main navigation">
+                <ul class="nav-list">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#projects">Showcase</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="container hero-content">
+                <div>
+                    <p class="eyebrow">Technical Showcase &amp; Capability Brief</p>
+                    <h1><span>Jared L. Strickland</span></h1>
+                    <p class="hero-subtitle">Simulation Engineering Student &bull; IT Specialist &amp; Lead Video Game Designer</p>
+                    <p class="hero-text">
+                        An internal technical showcase documenting applied C++ architecture, defensive software engineering, and iterative development workflows supporting modeling, simulation, and virtual testing capabilities.
+                    </p>
+                    <div class="button-row">
+                        <a class="button primary" href="#projects">View Featured Showcase</a>
+                        <a class="button secondary" href="assets/jared-strickland-resume.pdf" target="_blank" rel="noopener">View R&eacute;sum&eacute;</a>
+                    </div>
+                </div>
+
+                <img class="profile-image" src="images/showcase-emblem.svg" alt="Tactical grid emblem representing modeling, simulation, and software engineering">
+            </div>
+        </section>
+
+        <section id="about" class="section">
+            <div class="container narrow">
+                <p class="section-label">About</p>
+                <h2>Engineering Focus &amp; Growth</h2>
+                <p>
+                    I work as an IT Specialist and Lead Video Game Designer on a Modeling &amp; Simulation team in Aberdeen, Maryland. Holding a B.S. in Video Game Design from Full Sail University, I am currently pursuing a second B.S. in Simulation Engineering online through the DoD SMART Retention Program.
+                </p>
+                <p>
+                    My focus sits at the intersection of real-time interactive software, 3D simulation environments, and systems-level problem solving, with a long-term goal of advancing digital twin and virtual testing capabilities. This site serves as a living engineering log highlighting working code, design tradeoffs, debugging lessons, and technical progression rather than just finished binaries.
+                </p>
+
+                <div id="skills" class="skills-grid">
+                    <article class="info-card">
+                        <h3>Languages &amp; Core C++</h3>
+                        <p>C++17, OOP, Inheritance &amp; Polymorphism, Pointers &amp; Dynamic Memory, Exception Handling (try/catch), File I/O, HTML &amp; CSS</p>
+                    </article>
+
+                    <article class="info-card">
+                        <h3>Architecture &amp; Algorithms</h3>
+                        <p>Modular Headers &amp; Namespaces, Breadth-First Search (BFS), 2D Grid State Management, Input Validation, Atomic State Commits</p>
+                    </article>
+
+                    <article class="info-card">
+                        <h3>Tools &amp; Workflow</h3>
+                        <p>Visual Studio (.slnx), Git, GitHub Branches, Pull Requests, Issues, Project Boards, Milestones &amp; Markdown Documentation</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="section alternate-background">
+            <div class="container">
+                <p class="section-label">Featured Showcase</p>
+                <h2>Current Course Project</h2>
+                <p class="section-intro">
+                    A complete, tested C++ console application built across four iterative milestones to demonstrate object-oriented design, defensive data handling, and structured version control.
+                </p>
+
+                <div class="project-grid single-featured">
+                    <article class="project-card">
+                        <img src="images/tfc-gameplay.png" alt="Tactical Fleet Command console grid showing cyan player fleet, red enemy fleet, yellow asteroid cover, and color-coded combat log">
+                        <div class="project-content">
+                            <p class="project-type">C++ Console Strategy Application &bull; v1.0.0</p>
+                            <h3>Tactical Fleet Command</h3>
+                            <p>
+                                Tactical Fleet Command is a turn-based C++ console strategy game where a player commands a three-ship fleet (Interceptor, Destroyer, and Cruiser) across a 10&times;10 sector grid against three escalating enemy waves. Built around clean class separation, defensive input and file validation, and multi-wave tactical positioning, it challenges players to route around asteroid cover, manage shields and hull damage passives, and persist mid-campaign progress safely to disk.
+                            </p>
+
+                            <h4>Key Features</h4>
+                            <ul>
+                                <li>Polymorphic Ship hierarchy (Interceptor, Destroyer, Cruiser) with distinct weapon ranges, movement budgets, and damage-mitigation passives.</li>
+                                <li>Three escalating waves with unique asteroid formations (Scattered Belt, Twin Ridges, Debris Field) and nearest-neighbor ship displacement safety between waves.</li>
+                                <li>BFS pathfinding validation for player movement, complete with movement cancellation (X), blocked-tile rejection, and range enforcement.</li>
+                                <li>Mid-campaign Save and Load using a custom pipe-delimited TFC_SAVE_V1 format (savegame.txt) with strict parsing and error recovery.</li>
+                                <li>Color-coded ConsoleColor UI featuring categorized [COMBAT LOG] entries, shield/hull/mitigation damage breakdowns, wave-transition recharge screens, and Victory/Defeat battle summaries.</li>
+                            </ul>
+
+                            <h4>Tools &amp; Technologies</h4>
+                            <p>
+                                C++, Visual Studio (.slnx), Windows Console API, STL (vector, queue, sstream, fstream), Git, GitHub (Issues, Milestones, Project Boards, Pull Requests), Markdown
+                            </p>
+
+                            <h4>Development Challenge &amp; Solution</h4>
+                            <p>
+                                The hardest engineering problem was ensuring corrupted, truncated, or tampered save files could never crash the program, leak heap memory, or overwrite an active campaign. Parsing directly into live state risked half-loaded fleets or orphaned pointers whenever a field failed mid-file. I solved this by validating headers, strict integer fields (via ParseStrictInt), bounds, and tile overlaps inside a try/catch block while constructing ships in a temporary std::vector&lt;Ship*&gt;. If any check throws, the catch block deletes every temporary allocation without touching the active game; state is only replaced via std::move once the entire file validates. End-to-end Wave 1&ndash;3 testing also surfaced late turn-order and wave-reset bugs, which were fixed before merging v1.0.0 into main.
+                            </p>
+
+                            <h4>What I Learned</h4>
+                            <p>
+                                Splitting responsibilities early into focused modules (ConsoleColor, InputUtils, SectorGrid, GameManager, and Ship subclasses) paid off immediately during late-stage debugging and refactoring. I strengthened my approach to defensive coding around edge cases&mdash;closed input streams, malformed files, trailing characters, and wave-transition state resets&mdash;while tracking real software tasks cleanly through GitHub Issues, dev-branch commits, pull requests, CHANGELOG.md, and Milestone4.md.
+                            </p>
+
+                            <div class="project-links">
+                                <a class="text-link" href="https://github.com/ChickenDappy/cos1-project1" target="_blank" rel="noopener">View Source Repository</a>
+                                <a class="text-link" href="REPLACE_WITH_YOUTUBE_DEMO_URL" target="_blank" rel="noopener">Watch Video Demonstration</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="section">
+            <div class="container narrow contact-section">
+                <p class="section-label">Contact</p>
+                <h2>Connect &amp; Documentation</h2>
+                <p>
+                    Open to technical feedback, architecture discussions, and modeling &amp; simulation collaboration. Only public professional links are listed below.
+                </p>
+
+                <div class="contact-links">
+                    <a class="button primary" href="https://github.com/ChickenDappy" target="_blank" rel="noopener">GitHub Profile</a>
+                    <a class="button secondary" href="assets/jared-strickland-resume.pdf" target="_blank" rel="noopener">View R&eacute;sum&eacute; (PDF)</a>
+                    <a class="button secondary" href="mailto:REPLACE_WITH_YOUR_PUBLIC_EMAIL">Email</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; 2026 Jared L. Strickland &bull; Technical Showcase built with HTML, CSS, GitHub, and GitHub Pages.</p>
+        </div>
+    </footer>
+</body>
+</html>
